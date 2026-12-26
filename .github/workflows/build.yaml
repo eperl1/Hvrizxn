@@ -1,0 +1,35 @@
+name: Build Hvrizxn
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Install xcodegen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build unsigned IPA
+        run: |
+          set -euo pipefail
+          xcodebuild -project Hvrizxn.xcodeproj -scheme Hvrizxn \
+            -configuration Release -sdk iphoneos -arch arm64e \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          APP="build/DerivedData/Build/Products/Release-iphoneos/Hvrizxn.app"
+          rm -rf build/Payload && mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          (cd build && rm -f Hvrizxn.ipa hvrizxn-version-1.ipa && zip -qry hvrizxn-version-1.ipa Payload && ln -s hvrizxn-version-1.ipa Hvrizxn.ipa)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hvrizxn-unsigned
+          path: build/hvrizxn-version-1.ipa
+          retention-days: 7
