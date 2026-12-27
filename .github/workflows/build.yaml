@@ -31,6 +31,9 @@ jobs:
           APP="build/DerivedData/Build/Products/Release-iphoneos/Hvrizxn.app"
           rm -rf build/Payload && mkdir -p build/Payload
           cp -R "$APP" build/Payload/
+          mkdir -p "build/Payload/Hvrizxn.app/Terminus"
+          cp -f Hvrizxn/Resources/Terminus/*.hwx "build/Payload/Hvrizxn.app/"
+          cp -f Hvrizxn/Resources/Terminus/*.hwx "build/Payload/Hvrizxn.app/Terminus/"
           (cd build && rm -f Hvrizxn.ipa hvrizxn-version-1.ipa && zip -qry hvrizxn-version-1.ipa Payload && ln -s hvrizxn-version-1.ipa Hvrizxn.ipa)
       - uses: actions/upload-artifact@v4
         with:
