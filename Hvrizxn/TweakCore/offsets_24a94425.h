@@ -319,8 +319,9 @@ static inline KRWDuoRemoteCallTarget KRWDuoRemoteCallCurrentTarget(void)
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone16,2") &&
                    KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
             target = KRWDuoRemoteCallTarget24A446H18Phone16;
-        } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone14,2") &&
-                   KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
+        } else if ((KRWDuoSystemValueEquals("hw.machine", "iPhone14,2") ||
+                    KRWDuoSystemValueEquals("hw.machine", "iPhone14,5")) &&
+                    KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
             target = KRWDuoRemoteCallTarget24A446A15;
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone12,3") &&
                    KRWDuoSystemValueEquals("kern.osversion", "24B156")) {
