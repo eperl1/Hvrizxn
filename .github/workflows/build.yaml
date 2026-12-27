@@ -13,7 +13,11 @@ jobs:
         with:
           xcode-version: latest-stable
       - name: Install xcodegen
-        run: brew install xcodegen
+        run: |
+          curl -sSL https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip -o xcodegen.zip
+          unzip -q xcodegen.zip
+          sudo xcodegen/install.sh
+          rm -rf xcodegen xcodegen.zip
       - name: Generate Xcode project
         run: xcodegen generate
       - name: Build unsigned IPA
