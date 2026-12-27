@@ -87,7 +87,7 @@ static NSString *TCInjectionListForExecutable(NSString *executable) {
                 [bundles containsObject:bundleID]) allow = YES;
         }
         NSString *dylib = entry[@"path"];
-        if (allow && [dylib isKindOfClass:NSString.class] {
+        if (allow && [dylib isKindOfClass:NSString.class]) {
             [list addObject:dylib];
         }
     }
